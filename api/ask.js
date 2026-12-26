@@ -61,7 +61,7 @@ module.exports = async function handler(req, res) {
 
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error("Gemini API error:", upstream.status, payload?.error?.status || "unknown");
+      console.error("Gemini API error:", upstream.status, JSON.stringify(payload?.error || payload));
       const status = upstream.status === 429 ? 429 : 502;
       return res.status(status).json({ error: upstream.status === 429 ? "rate_limited" : "gemini_request_failed" });
     }
